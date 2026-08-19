@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///C:/Users/Personal/Downloads/Flujograma.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujograma - Distribución de Lubricantes y Especialidades</title>
+    <style>
+        /* --- RESET Y BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- LOGIN --- */
+        #login {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: 0.3s;
+            border: 1px solid rgba(10, 47, 90, 0.1);
+        }
+        #login h2 {
+            color: #0a2f5a;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+        }
+        #login .sub {
+            color: #cc0000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        #login input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #dce1e8;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.25s;
+            background: #f8faff;
+        }
+        #login input:focus {
+            border-color: #0a2f5a;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(10, 47, 90, 0.08);
+        }
+        #login button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px;
+            background: #0a2f5a;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            letter-spacing: 1px;
+        }
+        #login button:hover {
+            background: #133f72;
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(10, 47, 90, 0.25);
+        }
+        #login .error {
+            color: #cc0000;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            min-height: 24px;
+        }
+        /* --- MAIN --- */
+        #main {
+            display: none;
+            width: 100%;
+            max-width: 1300px;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+            padding: 20px 25px 30px;
+            margin: 20px;
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #0a2f5a;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #0a2f5a;
+            letter-spacing: -0.5px;
+        }
+        header h1 span {
+            color: #cc0000;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+        .header-meta {
+            display: flex;
+            gap: 18px;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            background: #f0f4fa;
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+        .header-meta strong {
+            color: #0a2f5a;
+        }
+        .responsables {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            background: #f8faff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #1e2b3a;
+            border: 1px solid #dce1e8;
+            margin-bottom: 10px;
+        }
+        .responsables i {
+            font-style: normal;
+            background: #0a2f5a;
+            color: white;
+            padding: 0 10px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* --- FLUJOGRAMA --- */
+        #flowchart-container {
+            position: relative;
+            width: 100%;
+            min-height: 1000px;
+            height: 1650px;
+            background: #fafcff;
+            border-radius: 16px;
+            border: 1px solid #e6ecf3;
+            overflow: auto;
+            margin-top: 5px;
+        }
+        #flowchart-container svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .node {
+            position: absolute;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+            background: #0a2f5a;
+            border-radius: 12px;
+            padding: 8px 12px;
+            box-shadow: 0 6px 16px rgba(10, 47, 90, 0.18);
+            transition: 0.2s ease;
+            border: 2px solid transparent;
+            user-select: none;
+            line-height: 1.3;
+            z-index: 2;
+            word-break: break-word;
+        }
+        .node:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 28px rgba(10, 47, 90, 0.30);
+            z-index: 5;
+        }
+        .node.actividad {
+            background: #0a2f5a;
+            color: white;
+            border-color: #0a2f5a;
+        }
+        .node.decision {
+            background: #f5b041;
+            color: #1e2b3a;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 6px 16px rgba(245, 176, 65, 0.35);
+            font-weight: 600;
+            padding: 0 10px;
+        }
+        .node.decision:hover {
+            transform: scale(1.05);
+        }
+        .node.inicio,
+        .node.fin {
+            background: #1b7e5a;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            border-color: #1b7e5a;
+        }
+        .node.fin {
+            background: #7f8c8d;
+            border-color: #7f8c8d;
+        }
+        .node .label {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        .node .num {
+            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 0 8px;
+            margin-right: 4px;
+        }
+        .node.resaltado {
+            border-color: #f1c40f !important;
+            border-width: 3px;
+            box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.3), 0 8px 24px rgba(0,0,0,0.2);
+            transform: scale(1.04);
+            z-index: 6;
+        }
+        .node.ruta-activa {
+            border-color: #2ecc71 !important;
+            border-width: 3px;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.25);
+        }
+        .linea-activa {
+            stroke: #2ecc71 !important;
+            stroke-width: 3.5 !important;
+            filter: drop-shadow(0 0 6px rgba(46,204,113,0.4));
+        }
+        .linea-inactiva {
+            stroke: #bdc3c7 !important;
+            stroke-width: 1.8 !important;
+            opacity: 0.5;
+        }
+        .linea-default {
+            stroke: #5d6d7e !important;
+            stroke-width: 2.2 !important;
+        }
+        .etiqueta-linea {
+            fill: #2c3e50;
+            font-size: 11px;
+            font-weight: 600;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 12px;
+        }
+
+        /* --- MODAL --- */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        #modal-overlay.visible {
+            display: flex;
+        }
+        #modal {
+            background: white;
+            border-radius: 28px;
+            max-width: 600px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px 35px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalIn 0.25s ease;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        #modal .close {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: 0.2s;
+            background: none;
+            border: none;
+        }
+        #modal .close:hover {
+            color: #cc0000;
+            transform: rotate(90deg);
+        }
+        #modal h2 {
+            color: #0a2f5a;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            border-bottom: 2px solid #e6ecf3;
+            padding-bottom: 10px;
+        }
+        #modal h2 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #5d6d7e;
+            margin-left: 10px;
+        }
+        #modal .desc {
+            margin: 16px 0 12px;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #1e2b3a;
+            white-space: pre-line;
+        }
+        #modal .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+            background: #f8faff;
+            padding: 16px 20px;
+            border-radius: 14px;
+            margin: 12px 0 18px;
+        }
+        #modal .meta-grid .item {
+            font-size: 0.85rem;
+        }
+        #modal .meta-grid .item strong {
+            color: #0a2f5a;
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #5d6d7e;
+        }
+        #modal .meta-grid .item span {
+            font-weight: 500;
+        }
+        .decision-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .decision-buttons button {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 100px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .decision-buttons .btn-si {
+            background: #2ecc71;
+            color: white;
+        }
+        .decision-buttons .btn-si:hover {
+            background: #27ae60;
+            transform: scale(1.04);
+        }
+        .decision-buttons .btn-no {
+            background: #e74c3c;
+            color: white;
+        }
+        .decision-buttons .btn-no:hover {
+            background: #c0392b;
+            transform: scale(1.04);
+        }
+        .decision-buttons .btn-disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        #modal .info-extra {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            border-top: 1px solid #e6ecf3;
+            padding-top: 12px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            #main {
+                padding: 12px;
+                margin: 10px;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .header-meta {
+                flex-wrap: wrap;
+                font-size: 0.75rem;
+                padding: 4px 12px;
+            }
+            #flowchart-container {
+                height: 1600px;
+                min-height: 800px;
+            }
+            .node {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            #modal {
+                padding: 20px;
+                max-width: 95%;
+            }
+            #modal .meta-grid {
+                grid-template-columns: 1fr;
+            }
+            .decision-buttons button {
+                padding: 10px 20px;
+                font-size: 1rem;
+                min-width: 80px;
+            }
+        }
+        @media (max-width: 600px) {
+            #flowchart-container {
+                height: 1400px;
+            }
+            .node {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div id="login" style="display: none;">
+        <h2>Distribución de</h2>
+        <div class="sub">Lubricantes &amp; Especialidades</div>
+        <div style="margin: 10px 0 6px; font-size:0.85rem; color:#5d6d7e;">Acceso restringido</div>
+        <input type="password" id="passwordInput" placeholder="Contraseña" autofocus="">
+        <button id="loginBtn">Ingresar</button>
+        <div class="error" id="loginError"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="main" style="display: block;">
+        <header>
+            <h1>Distribución de <span>Lubricantes</span> &amp; <span>Especialidades</span></h1>
+            <div class="header-meta">
+                <span><strong>Código:</strong> AYL-DYL-P02</span>
+                <span><strong>Versión:</strong> 6</span>
+                <span><strong>Fecha:</strong> 2025-12-01</span>
+                <span><strong>Página:</strong> 1 de 1</span>
+            </div>
+        </header>
+        <div class="responsables">
+            <span><i>Responsables</i></span>
+            <span>Supervisor de Bodega</span>
+            <span>Auxiliar de Bodega</span>
+            <span>Conductores</span>
+            <span>Analista de Logística y Mtto de Flotas</span>
+        </div>
+
+        <div id="flowchart-container">
+            <svg id="lines" width="1250" height="1650" style="position:absolute;top:0;left:0;pointer-events:none;"><defs><marker id="arrowhead" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#5d6d7e"></polygon></marker></defs><line x1="600" y1="54" x2="600" y2="150" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="600" y1="150" x2="605" y2="270" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="605" y1="270" x2="260" y2="250" marker-end="url(#arrowhead)" class="linea-activa"></line><rect x="418.5" y="238" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="432.5" y="248" text-anchor="middle" font-size="13" font-weight="bold" fill="#2ecc71" class="etiqueta-linea">No</text><line x1="605" y1="270" x2="605" y2="415" marker-end="url(#arrowhead)" class="linea-inactiva"></line><rect x="591" y="320.5" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="605" y="330.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#bdc3c7" class="etiqueta-linea">Sí</text><line x1="605" y1="415" x2="430" y2="520" marker-end="url(#arrowhead)" class="linea-inactiva"></line><rect x="503.5" y="445.5" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="517.5" y="455.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#bdc3c7" class="etiqueta-linea">Sí</text><line x1="605" y1="415" x2="860" y2="520" marker-end="url(#arrowhead)" class="linea-activa"></line><rect x="718.5" y="445.5" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="732.5" y="455.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#2ecc71" class="etiqueta-linea">No</text><line x1="430" y1="520" x2="430" y2="615" marker-end="url(#arrowhead)" class="linea-inactiva"></line><line x1="430" y1="615" x2="430" y2="710" marker-end="url(#arrowhead)" class="linea-inactiva"></line><line x1="860" y1="520" x2="860" y2="615" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="430" y1="710" x2="600" y2="810" marker-end="url(#arrowhead)" class="linea-inactiva"></line><line x1="860" y1="615" x2="600" y2="810" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="600" y1="810" x2="600" y2="910" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="600" y1="910" x2="605" y2="1035" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="605" y1="1035" x2="260" y2="250" marker-end="url(#arrowhead)" class="linea-inactiva"></line><rect x="418.5" y="620.5" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="432.5" y="630.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#bdc3c7" class="etiqueta-linea">No</text><line x1="605" y1="1035" x2="600" y2="1140" marker-end="url(#arrowhead)" class="linea-activa"></line><rect x="588.5" y="1065.5" width="28" height="20" fill="white" rx="6" opacity="0.85"></rect><text x="602.5" y="1075.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#2ecc71" class="etiqueta-linea">Sí</text><line x1="600" y1="1140" x2="600" y2="1235" marker-end="url(#arrowhead)" class="linea-inactiva"></line><line x1="600" y1="1235" x2="600" y2="1330" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="600" y1="1330" x2="600" y2="1425" marker-end="url(#arrowhead)" class="linea-activa"></line><line x1="600" y1="1425" x2="600" y2="1524" marker-end="url(#arrowhead)" class="linea-activa"></line></svg>
+            <!-- los nodos se generan con JS -->
+        <div class="node inicio ruta-activa" id="node-inicio" style="left: 550px; top: 30px; width: 100px; height: 48px; border-radius: 50px; background: rgb(27, 126, 90);"><span>Inicio</span></div><div class="node actividad ruta-activa" id="node-p1" style="left: 470px; top: 120px; width: 260px; height: 60px;"><span>1. Imprimir y revisar factura</span></div><div class="node decision ruta-activa" id="node-d1" style="left: 550px; top: 215px; width: 110px; height: 110px; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); border-radius: 0px; background: rgb(245, 176, 65); color: rgb(30, 43, 58); font-weight: 600;"><span>¿Despacho posible?</span></div><div class="node actividad" id="node-p2" style="left: 150px; top: 220px; width: 220px; height: 60px;"><span>2. Solicitar anulación de pedido</span></div><div class="node decision ruta-activa" id="node-d2" style="left: 550px; top: 360px; width: 110px; height: 110px; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); border-radius: 0px; background: rgb(245, 176, 65); color: rgb(30, 43, 58); font-weight: 600;"><span>¿Flota propia?</span></div><div class="node actividad" id="node-p3" style="left: 320px; top: 490px; width: 220px; height: 60px;"><span>3. Realizar Picking</span></div><div class="node actividad" id="node-p4" style="left: 320px; top: 585px; width: 220px; height: 60px;"><span>4. Realizar enrutamiento</span></div><div class="node actividad" id="node-p5" style="left: 320px; top: 680px; width: 220px; height: 60px;"><span>5. Cargar vehículo</span></div><div class="node actividad ruta-activa" id="node-p6" style="left: 750px; top: 490px; width: 220px; height: 60px;"><span>6. Definir proveedor de transporte</span></div><div class="node actividad ruta-activa" id="node-p7" style="left: 750px; top: 585px; width: 220px; height: 60px;"><span>7. Programar recolección de pedido</span></div><div class="node actividad ruta-activa" id="node-p8" style="left: 490px; top: 780px; width: 220px; height: 60px;"><span>8. Realizar seguimiento</span></div><div class="node actividad ruta-activa" id="node-p9" style="left: 490px; top: 880px; width: 220px; height: 60px;"><span>9. Realizar análisis de la novedad a reportar</span></div><div class="node decision ruta-activa" id="node-d3" style="left: 550px; top: 980px; width: 110px; height: 110px; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); border-radius: 0px; background: rgb(245, 176, 65); color: rgb(30, 43, 58); font-weight: 600;"><span>¿Se resuelve?</span></div><div class="node actividad" id="node-p10" style="left: 490px; top: 1110px; width: 220px; height: 60px;"><span>10. Confirmar entrega</span></div><div class="node actividad ruta-activa" id="node-p11" style="left: 490px; top: 1205px; width: 220px; height: 60px;"><span>11. Almacenar factura</span></div><div class="node actividad ruta-activa" id="node-p12" style="left: 490px; top: 1300px; width: 220px; height: 60px;"><span>12. Enviar cumplido a facturación</span></div><div class="node actividad ruta-activa" id="node-p13" style="left: 490px; top: 1395px; width: 220px; height: 60px;"><span>13. Diligenciar informe de gestión de entregas</span></div><div class="node fin ruta-activa" id="node-fin" style="left: 550px; top: 1500px; width: 100px; height: 48px; border-radius: 50px; background: rgb(127, 140, 141);"><span>Fin</span></div></div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal-overlay" class="">
+        <div id="modal">
+            <button class="close" id="modalClose">×</button>
+            <h2 id="modalTitle">Fin</h2>
+            <div class="desc" id="modalDesc">Fin del proceso.</div>
+            <div class="meta-grid" id="modalMeta">
+                <div class="item"><strong>Formatos</strong><span id="modalFormatos">—</span></div>
+                <div class="item"><strong>Registros</strong><span id="modalRegistros">—</span></div>
+            </div>
+            <div id="modalDecision" style="display: none;">
+                <div class="decision-buttons">
+                    <button class="btn-si" id="btnSi">✅ Sí</button>
+                    <button class="btn-no" id="btnNo">❌ No</button>
+                </div>
+            </div>
+            <div class="info-extra" id="modalExtra"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATOS DEL FLUJOGRAMA
+        // ============================================================
+        const NODOS = [{
+            id: 'inicio',
+            tipo: 'inicio',
+            label: 'Inicio',
+            x: 550,
+            y: 30,
+            w: 100,
+            h: 48,
+            desc: 'Inicio del proceso de distribución.'
+        }, {
+            id: 'p1',
+            tipo: 'actividad',
+            label: '1. Imprimir y revisar factura',
+            x: 470,
+            y: 120,
+            w: 260,
+            h: 60,
+            desc: `Se ingresa al reporte 100010 DMS advance y/o al módulo 1104, se identifican las facturas del día y se imprimen utilizando el módulo 1104. Posteriormente, se revisan los siguientes datos: cantidades, referencias, forma de pago, destino y peso. Con base en la forma de pago o la cita de entrega, se determina si es posible realizar el despacho y si este será efectuado con flota propia o con un tercero.`,
+            formatos: 'N/A',
+            registros: 'DMS · Cubo de facturación'
+        }, {
+            id: 'd1',
+            tipo: 'decision',
+            label: '¿Despacho posible?',
+            x: 550,
+            y: 215,
+            w: 110,
+            h: 110,
+            desc: 'Decisión basada en la revisión de la factura (forma de pago, cita de entrega, etc.)',
+            esDecision: true,
+            opciones: {
+                si: { destino: 'd2', texto: 'Sí' },
+                no: { destino: 'p2', texto: 'No' }
+            }
+        }, {
+            id: 'p2',
+            tipo: 'actividad',
+            label: '2. Solicitar anulación de pedido',
+            x: 150,
+            y: 220,
+            w: 220,
+            h: 60,
+            desc: `Se identifica la causa de la devolución y el responsable. Si existe algún inconveniente para el envío, el proceso (área) correspondiente debe solicitar la devolución al área de facturación diligenciando el formato F-43 - Devolución de Mercancía y/o Facturas Clientes.
+
+        • Si el error es ocasionado por el cliente, la solicitud debe ser realizada por el comercial asignado.
+        • Si el cliente no recibe la mercancía por cualquier motivo, debe aplicarse el proceso de devolución.`,
+            formatos: 'F-43 Devolución de Mercancía',
+            registros: 'F-43 · Correo electrónico · DV'
+        }, {
+            id: 'd2',
+            tipo: 'decision',
+            label: '¿Flota propia?',
+            x: 550,
+            y: 360,
+            w: 110,
+            h: 110,
+            desc: 'Selección de flota propia o tercerizada para el despacho.',
+            esDecision: true,
+            opciones: {
+                si: { destino: 'p3', texto: 'Sí' },
+                no: { destino: 'p6', texto: 'No' }
+            }
+        }, {
+            id: 'p3',
+            tipo: 'actividad',
+            label: '3. Realizar Picking',
+            x: 320,
+            y: 490,
+            w: 220,
+            h: 60,
+            desc: `Con la factura en mano, se recorre la bodega identificando la ubicación del producto. Se realiza la separación del producto considerando cantidades, referencias, método FIFO, presentación y descripción. Luego, se accede a la plataforma Frogmi y se diligencia el formato AYLALM-P11-F06 “Inspección de Producto”, adjuntando una fotografía del producto.`,
+            formatos: 'AYL-ALM-P01-F01 Inspección de Producto',
+            registros: 'AYL-ALM-P01-F01 · Plataforma Frogmi'
+        }, {
+            id: 'p4',
+            tipo: 'actividad',
+            label: '4. Realizar enrutamiento',
+            x: 320,
+            y: 585,
+            w: 220,
+            h: 60,
+            desc: `Una vez revisada la factura, se define la ruta del vehículo según la ubicación del cliente. Se organiza el orden de carga (lo que se entrega primero se carga al final) y el supervisor de bodega registra la ruta en DMS ADVANCE módulo 1406 cargue a camión y sube archivo plano a la plataforma Drivin.
+
+        El vehículo solo podrá salir a reparto si el conductor realiza el preoperacional en la plataforma Cloudfeet utilizando el formato AYL-DYL-P02-F01 Inspección de vehículos lubricantes.`,
+            formatos: 'AYL-DYL-P02-F01 Inspección de vehículos lubricantes',
+            registros: 'AYL-DYL-P02-F01 · Drivin · CloudFeet'
+        }, {
+            id: 'p5',
+            tipo: 'actividad',
+            label: '5. Cargar vehículo',
+            x: 320,
+            y: 680,
+            w: 220,
+            h: 60,
+            desc: `El supervisor y el conductor, con facturas en mano, seleccionan los productos según los pedidos. Se revisan cantidades y referencias, y se cargan en el vehículo. Posteriormente, el conductor verifica nuevamente los pedidos en la plataforma Drivin, toma una fotografía de la carga y la sube a la misma plataforma.`,
+            formatos: 'N/A',
+            registros: 'Drivin'
+        }, {
+            id: 'p6',
+            tipo: 'actividad',
+            label: '6. Definir proveedor de transporte',
+            x: 750,
+            y: 490,
+            w: 220,
+            h: 60,
+            desc: `Se selecciona el proveedor más adecuado para el destino facturado, considerando valor del flete, calidad del servicio y tiempo de entrega. La evaluación de proveedores está a cargo del proceso de Bienes y Servicios.`,
+            formatos: 'N/A',
+            registros: 'N/A'
+        }, {
+            id: 'p7',
+            tipo: 'actividad',
+            label: '7. Programar recolección de pedido',
+            x: 750,
+            y: 585,
+            w: 220,
+            h: 60,
+            desc: `Según el proveedor asignado, se programa la recolección mediante llamada o WhatsApp. Se generan las guías de despacho conforme a los acuerdos comerciales, se imprimen y se dejan listas para la recogida. El pedido es entregado revisando cantidades y referencias. La transportadora debe dejar soporte de recibido.`,
+            formatos: 'N/A',
+            registros: 'N/A'
+        }, {
+            id: 'p8',
+            tipo: 'actividad',
+            label: '8. Realizar seguimiento',
+            x: 490,
+            y: 780,
+            w: 220,
+            h: 60,
+            desc: `Flota propia: Se hace seguimiento en tiempo real mediante las plataformas Drivin y Satrack. En Drivin se revisa el estado del pedido (ruta, entregado, pendiente, rechazado, entrega parcial) y en Satrack la ubicación actual del vehículo.
+
+        Flota tercerizada: Se consulta el estado del despacho en la plataforma del transportador, ingresando el número de guía.`,
+            formatos: 'N/A',
+            registros: 'N/A'
+        }, {
+            id: 'p9',
+            tipo: 'actividad',
+            label: '9. Realizar análisis de la novedad a reportar',
+            x: 490,
+            y: 880,
+            w: 220,
+            h: 60,
+            desc: `El área logística se comunica con el área comercial para informar la novedad y coordinar la gestión con el cliente. El analista logístico y el supervisor de bodega categorizan la novedad y se inicia su resolución, informando a los procesos involucrados.
+
+        Nota 1: Si es flota propia, el conductor debe registrar el estado como “revisita” o “rechazado” en Drivin, para reagendar o iniciar proceso de devolución.
+        Nota 2: Si es flota tercerizada, la devolución es gestionada por el proveedor de transporte.
+
+        Si se resuelve la novedad, se confirma la entrega en Drivin; de lo contrario, se gestiona devolución o anulación de factura.`,
+            formatos: 'N/A',
+            registros: 'Drivin'
+        }, {
+            id: 'd3',
+            tipo: 'decision',
+            label: '¿Se resuelve?',
+            x: 550,
+            y: 980,
+            w: 110,
+            h: 110,
+            desc: 'Decisión sobre si la novedad reportada ha sido resuelta satisfactoriamente.',
+            esDecision: true,
+            opciones: {
+                si: { destino: 'p10', texto: 'Sí' },
+                no: { destino: 'p2', texto: 'No' }
+            }
+        }, {
+            id: 'p10',
+            tipo: 'actividad',
+            label: '10. Confirmar entrega',
+            x: 490,
+            y: 1110,
+            w: 220,
+            h: 60,
+            desc: `Tener en cuenta si es flota propia o tercerizada.
+
+        Flota propia: Se registra en Drivin la entrega como completa, se anexa evidencia fotográfica y se notifica al cliente y asesor por correo electrónico.
+
+        Flota tercerizada: El transportador debe devolver la factura firmada por el cliente y actualizar en su plataforma el estado de entrega con evidencia fotográfica.`,
+            formatos: 'N/A',
+            registros: 'Drivin'
+        }, {
+            id: 'p11',
+            tipo: 'actividad',
+            label: '11. Almacenar factura',
+            x: 490,
+            y: 1205,
+            w: 220,
+            h: 60,
+            desc: `Las facturas firmadas por el cliente se archivan físicamente por tres meses y digitalmente en Drivin de forma indefinida.`,
+            formatos: 'N/A',
+            registros: 'Drivin'
+        }, {
+            id: 'p12',
+            tipo: 'actividad',
+            label: '12. Enviar cumplido a facturación',
+            x: 490,
+            y: 1300,
+            w: 220,
+            h: 60,
+            desc: `Se escanea la remisión y se envía al área de facturación para generar la factura correspondiente.`,
+            formatos: 'N/A',
+            registros: 'N/A'
+        }, {
+            id: 'p13',
+            tipo: 'actividad',
+            label: '13. Diligenciar informe de gestión de entregas',
+            x: 490,
+            y: 1395,
+            w: 220,
+            h: 60,
+            desc: `Al finalizar las rutas, se revisan los cumplidos en físico y en Drivin. Luego, se actualiza el Cubo de Gestión de Entregas mediante el software del sistema de calidad, registrando fecha de entrega, nombre del conductor y placa del vehículo.`,
+            formatos: 'N/A',
+            registros: 'Cubo de gestión de entregas'
+        }, {
+            id: 'fin',
+            tipo: 'fin',
+            label: 'Fin',
+            x: 550,
+            y: 1500,
+            w: 100,
+            h: 48,
+            desc: 'Fin del proceso.'
+        }];
+
+        // Mapa de nodos por id
+        const nodosMap = {};
+        NODOS.forEach(n => nodosMap[n.id] = n);
+
+        // ============================================================
+        // FUNCIONES AUXILIARES
+        // ============================================================
+        function getCentro(nodo) {
+            return { x: nodo.x + nodo.w / 2, y: nodo.y + nodo.h / 2 };
+        }
+
+        // ============================================================
+        // DIBUJAR FLUJOGRAMA
+        // ============================================================
+        const container = document.getElementById('flowchart-container');
+        const svg = document.getElementById('lines');
+
+        // Definir flecha
+        const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+        marker.setAttribute('id', 'arrowhead');
+        marker.setAttribute('markerWidth', '10');
+        marker.setAttribute('markerHeight', '8');
+        marker.setAttribute('refX', '10');
+        marker.setAttribute('refY', '4');
+        marker.setAttribute('orient', 'auto');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', '0 0, 10 4, 0 8');
+        poly.setAttribute('fill', '#5d6d7e');
+        marker.appendChild(poly);
+        defs.appendChild(marker);
+        svg.appendChild(defs);
+
+        // Dibujar nodos
+        NODOS.forEach(n => {
+            const div = document.createElement('div');
+            div.className = `node ${n.tipo}`;
+            div.id = `node-${n.id}`;
+            div.style.left = n.x + 'px';
+            div.style.top = n.y + 'px';
+            div.style.width = n.w + 'px';
+            div.style.height = n.h + 'px';
+            if (n.tipo === 'decision') {
+                div.style.width = n.w + 'px';
+                div.style.height = n.h + 'px';
+                div.style.clipPath = 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+                div.style.borderRadius = '0';
+                div.style.background = '#f5b041';
+                div.style.color = '#1e2b3a';
+                div.style.fontWeight = '600';
+            }
+            if (n.tipo === 'inicio' || n.tipo === 'fin') {
+                div.style.borderRadius = '50px';
+                div.style.background = n.tipo === 'inicio' ? '#1b7e5a' : '#7f8c8d';
+            }
+            div.innerHTML = `<span>${n.label}</span>`;
+            container.appendChild(div);
+        });
+
+        // Definir conexiones entre nodos (origen, destino, etiqueta, condicion)
+        const conexiones = [
+            { from: 'inicio', to: 'p1', label: '' },
+            { from: 'p1', to: 'd1', label: '' },
+            { from: 'd1', to: 'p2', label: 'No', condicion: 'no' },
+            { from: 'd1', to: 'd2', label: 'Sí', condicion: 'si' },
+            { from: 'd2', to: 'p3', label: 'Sí', condicion: 'si' },
+            { from: 'd2', to: 'p6', label: 'No', condicion: 'no' },
+            { from: 'p3', to: 'p4', label: '' },
+            { from: 'p4', to: 'p5', label: '' },
+            { from: 'p6', to: 'p7', label: '' },
+            { from: 'p5', to: 'p8', label: '' },
+            { from: 'p7', to: 'p8', label: '' },
+            { from: 'p8', to: 'p9', label: '' },
+            { from: 'p9', to: 'd3', label: '' },
+            { from: 'd3', to: 'p2', label: 'No', condicion: 'no' },
+            { from: 'd3', to: 'p10', label: 'Sí', condicion: 'si' },
+            { from: 'p10', to: 'p11', label: '' },
+            { from: 'p11', to: 'p12', label: '' },
+            { from: 'p12', to: 'p13', label: '' },
+            { from: 'p13', to: 'fin', label: '' }
+        ];
+
+        // Dibujar líneas
+        function dibujarLineas(rutaActiva = null) {
+            // Limpiar líneas anteriores (excepto defs)
+            while (svg.children.length > 1) {
+                svg.removeChild(svg.lastChild);
+            }
+            // Volver a agregar defs
+            svg.appendChild(defs);
+
+            conexiones.forEach(conn => {
+                const from = nodosMap[conn.from];
+                const to = nodosMap[conn.to];
+                if (!from || !to) return;
+                const c1 = getCentro(from);
+                const c2 = getCentro(to);
+
+                // Determinar si la línea está activa en la ruta actual
+                let activa = false;
+                if (rutaActiva) {
+                    // Verificar si esta conexión está en la ruta activa (array de ids de nodos)
+                    // Solo marcar si ambos extremos están en la ruta y la conexión es la correcta
+                    const idxFrom = rutaActiva.indexOf(conn.from);
+                    const idxTo = rutaActiva.indexOf(conn.to);
+                    if (idxFrom !== -1 && idxTo !== -1 && idxTo === idxFrom + 1) {
+                        activa = true;
+                    }
+                    // Para decisiones, la conexión debe coincidir con la opción tomada
+                    if (conn.condicion) {
+                        // La ruta activa debería incluir la etiqueta, pero simplificamos
+                        // si la decisión está en la ruta y el siguiente es el destino correcto
+                        const nodoDec = nodosMap[conn.from];
+                        if (nodoDec && nodoDec.esDecision) {
+                            // Verificar si la ruta activa contiene la decisión y el destino coincide con la opción
+                            // No podemos saber qué opción se tomó, pero si la ruta incluye ambos, asumimos que es la correcta
+                            // Mejor: comparar con la opción guardada en el estado global
+                            if (estadoDecisiones[conn.from] === conn.condicion) {
+                                activa = true;
+                            } else {
+                                activa = false;
+                            }
+                        }
+                    }
+                }
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', c1.x);
+                line.setAttribute('y1', c1.y);
+                line.setAttribute('x2', c2.x);
+                line.setAttribute('y2', c2.y);
+                line.setAttribute('marker-end', 'url(#arrowhead)');
+
+                // Clase según estado
+                let clase = 'linea-default';
+                if (rutaActiva) {
+                    if (activa) {
+                        clase = 'linea-activa';
+                    } else {
+                        clase = 'linea-inactiva';
+                    }
+                }
+                line.setAttribute('class', clase);
+
+                // Color de la flecha
+                const markerColor = activa ? '#2ecc71' : (rutaActiva ? '#bdc3c7' : '#5d6d7e');
+                // Actualizar el marker de la flecha (cambiar color)
+                // Como es complejo, simplemente usamos el mismo marker para todos
+                // Pero podemos crear un nuevo marker por línea? Mejor mantener uniforme.
+                // Usaremos un marker global con color neutro, pero en las activas se ve bien.
+
+                svg.appendChild(line);
+
+                // Etiqueta de la línea
+                if (conn.label) {
+                    const midX = (c1.x + c2.x) / 2;
+                    const midY = (c1.y + c2.y) / 2 - 12;
+                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    text.setAttribute('x', midX);
+                    text.setAttribute('y', midY);
+                    text.setAttribute('text-anchor', 'middle');
+                    text.setAttribute('font-size', '13');
+                    text.setAttribute('font-weight', 'bold');
+                    text.setAttribute('fill', activa ? '#2ecc71' : (rutaActiva ? '#bdc3c7' : '#2c3e50'));
+                    text.setAttribute('class', 'etiqueta-linea');
+                    text.textContent = conn.label;
+                    // Fondo blanco para legibilidad
+                    const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    const bbox = text.getBBox ? { width: 22, height: 18 } : { width: 22, height: 18 };
+                    bg.setAttribute('x', midX - 14);
+                    bg.setAttribute('y', midY - 10);
+                    bg.setAttribute('width', 28);
+                    bg.setAttribute('height', 20);
+                    bg.setAttribute('fill', 'white');
+                    bg.setAttribute('rx', '6');
+                    bg.setAttribute('opacity', '0.85');
+                    svg.appendChild(bg);
+                    svg.appendChild(text);
+                }
+            });
+        }
+
+        // Estado de decisiones tomadas
+        let estadoDecisiones = {};
+
+        // Dibujar inicial
+        dibujarLineas(null);
+
+        // ============================================================
+        // INTERACCIÓN: CLICK EN NODOS
+        // ============================================================
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modalClose');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalNum = document.getElementById('modalNum');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalFormatos = document.getElementById('modalFormatos');
+        const modalRegistros = document.getElementById('modalRegistros');
+        const modalDecision = document.getElementById('modalDecision');
+        const modalExtra = document.getElementById('modalExtra');
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+
+        let nodoActual = null;
+
+        function mostrarModal(nodoId) {
+            const nodo = nodosMap[nodoId];
+            if (!nodo) return;
+            nodoActual = nodo;
+            modalTitle.textContent = nodo.label.replace(/^\d+\.\s*/, '');
+            modalNum.textContent = nodo.label.match(/^\d+\./)?.[0] || '';
+            modalDesc.textContent = nodo.desc || 'Sin descripción.';
+            modalFormatos.textContent = nodo.formatos || '—';
+            modalRegistros.textContent = nodo.registros || '—';
+
+            // Mostrar botones de decisión si corresponde
+            if (nodo.esDecision) {
+                modalDecision.style.display = 'block';
+                // Habilitar botones según estado actual
+                btnSi.disabled = false;
+                btnNo.disabled = false;
+                btnSi.classList.remove('btn-disabled');
+                btnNo.classList.remove('btn-disabled');
+                // Si ya se tomó una decisión para este nodo, deshabilitar los botones?
+                // Mejor permitir cambiar de opinión.
+                modalExtra.textContent = 'Selecciona una opción para continuar el flujo.';
+            } else {
+                modalDecision.style.display = 'none';
+                modalExtra.textContent = '';
+            }
+
+            modalOverlay.classList.add('visible');
+        }
+
+        function cerrarModal() {
+            modalOverlay.classList.remove('visible');
+            nodoActual = null;
+        }
+
+        modalClose.addEventListener('click', cerrarModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) cerrarModal();
+        });
+
+        // Eventos para los nodos
+        NODOS.forEach(n => {
+            const el = document.getElementById(`node-${n.id}`);
+            if (el) {
+                el.addEventListener('click', () => {
+                    mostrarModal(n.id);
+                });
+            }
+        });
+
+        // ============================================================
+        // MANEJO DE DECISIONES (SÍ / NO)
+        // ============================================================
+        function tomarDecision(nodoId, opcion) {
+            const nodo = nodosMap[nodoId];
+            if (!nodo || !nodo.esDecision) return;
+            const op = nodo.opciones[opcion];
+            if (!op) return;
+
+            // Guardar decisión
+            estadoDecisiones[nodoId] = opcion;
+
+            // Construir ruta activa desde el inicio hasta el destino de la decisión
+            // Para simplificar, recorremos hacia adelante desde el destino hasta el fin, y también hacia atrás hasta el inicio.
+            // Pero es complejo. Mejor: marcar todos los nodos que están en la ruta elegida.
+            // Usaremos un enfoque: resaltar todos los nodos que están en el camino desde el nodo actual hasta un fin, siguiendo las conexiones.
+            // Pero también queremos que los nodos anteriores permanezcan.
+            // Una solución simple: marcar toda la ruta desde el inicio hasta el destino de la decisión.
+            // Para ello, podemos buscar el camino desde 'inicio' hasta el destino de la decisión, y luego desde el destino hasta el fin.
+            // Lo haré de forma manual: construir la ruta activa como una lista de ids.
+            let ruta = [];
+
+            // Función para encontrar camino desde un nodo hasta otro (simple BFS)
+            function encontrarCamino(origenId, destinoId, excluir = []) {
+                const cola = [
+                    [origenId]
+                ];
+                const visitados = new Set();
+                while (cola.length > 0) {
+                    const path = cola.shift();
+                    const current = path[path.length - 1];
+                    if (current === destinoId) return path;
+                    if (visitados.has(current)) continue;
+                    visitados.add(current);
+                    // Buscar conexiones desde current
+                    for (const conn of conexiones) {
+                        if (conn.from === current) {
+                            const sig = conn.to;
+                            if (!visitados.has(sig) && !excluir.includes(sig)) {
+                                const newPath = [...path, sig];
+                                cola.push(newPath);
+                            }
+                        }
+                    }
+                }
+                return null;
+            }
+
+            // Encontrar camino desde 'inicio' hasta el nodo actual (decisión)
+            const caminoHasta = encontrarCamino('inicio', nodoId);
+            if (caminoHasta) {
+                ruta = [...caminoHasta];
+            } else {
+                ruta = [nodoId];
+            }
+
+            // Ahora agregar el destino de la opción y luego el camino hasta el fin
+            const destinoId = op.destino;
+            // Buscar camino desde destinoId hasta 'fin' (o hasta donde termine)
+            const caminoDesde = encontrarCamino(destinoId, 'fin', []);
+            if (caminoDesde) {
+                // No incluir el primer nodo si ya está en ruta
+                const addPath = caminoDesde.slice(1);
+                ruta = [...ruta, ...addPath];
+            } else {
+                // Si no hay camino, al menos agregar el destino
+                ruta.push(destinoId);
+            }
+
+            // Quitar duplicados
+            ruta = [...new Set(ruta)];
+
+            // Actualizar dibujo con la ruta activa
+            dibujarLineas(ruta);
+
+            // Resaltar nodos en la ruta
+            document.querySelectorAll('.node').forEach(el => {
+                el.classList.remove('ruta-activa', 'resaltado');
+            });
+            ruta.forEach(id => {
+                const el = document.getElementById(`node-${id}`);
+                if (el) {
+                    el.classList.add('ruta-activa');
+                    // Si es decisión, también resaltar
+                }
+            });
+
+            // Cerrar modal
+            cerrarModal();
+
+            // Mostrar un pequeño mensaje o animación
+            // Opcional: scroll al siguiente nodo
+            const nextEl = document.getElementById(`node-${destinoId}`);
+            if (nextEl) {
+                nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    nextEl.classList.add('resaltado');
+                    setTimeout(() => nextEl.classList.remove('resaltado'), 1000);
+                }, 300);
+            }
+        }
+
+        btnSi.addEventListener('click', () => {
+            if (nodoActual && nodoActual.esDecision) {
+                tomarDecision(nodoActual.id, 'si');
+            }
+        });
+        btnNo.addEventListener('click', () => {
+            if (nodoActual && nodoActual.esDecision) {
+                tomarDecision(nodoActual.id, 'no');
+            }
+        });
+
+        // ============================================================
+        // LOGIN
+        // ============================================================
+        const loginDiv = document.getElementById('login');
+        const mainDiv = document.getElementById('main');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+
+        const PASSWORD = 'JOSE CAMPO';
+
+        function doLogin() {
+            const pass = passwordInput.value.trim();
+            if (pass === PASSWORD) {
+                loginDiv.style.display = 'none';
+                mainDiv.style.display = 'block';
+                loginError.textContent = '';
+                // Reajustar tamaño del flujograma si es necesario
+                window.dispatchEvent(new Event('resize'));
+            } else {
+                loginError.textContent = 'Contraseña incorrecta. Intenta de nuevo.';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        // ============================================================
+        // AJUSTE DE TAMAÑO DEL SVG
+        // ============================================================
+        function resizeSVG() {
+            const containerRect = container.getBoundingClientRect();
+            svg.setAttribute('width', containerRect.width);
+            svg.setAttribute('height', containerRect.height);
+        }
+        window.addEventListener('resize', resizeSVG);
+        setTimeout(resizeSVG, 100);
+
+        console.log('Flujograma cargado. ¡Bienvenido!');
+        console.log('Contraseña: JOSE CAMPO');
+    </script>
+
+</body></html>
